@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ mahsulot.model }} — Batafsil</title>
+    <style>
+        /* Asosiy Stil */
+        body { font-family: 'Arial', sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; }
+        .container { width: 90%; max-width: 1000px; margin: 30px auto; }
+        .product-detail-card {
+            background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px; display: flex; flex-wrap: wrap; gap: 40px;
+        }
+
+        /* Rasm joyi */
+        .image-section { flex: 1; min-width: 300px; text-align: center; }
+        .image-section img { 
+            width: 100%; max-height: 400px; object-fit: contain; border-radius: 10px; 
+            border: 1px solid #eee; padding: 10px; 
+        }
+
+        /* Ma'lumot joyi */
+        .info-section { flex: 2; min-width: 350px; }
+        .info-section h1 { color: #333; font-size: 2.2em; margin-top: 0; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+        .price-tag { 
+            font-size: 2.5em; color: #e91e63; font-weight: bold; margin: 20px 0; 
+            display: block; 
+        }
+        
+        .specs-list { list-style: none; padding: 0; margin-top: 20px; }
+        .specs-list li { 
+            background: #f7f7f7; padding: 10px 15px; border-radius: 5px; 
+            margin-bottom: 10px; display: flex; justify-content: space-between;
+        }
+        .specs-list strong { color: #1a73e8; }
+        
+        .buy-button {
+            display: inline-block; background-color: #00bcd4; color: white; 
+            padding: 15px 30px; text-decoration: none; border-radius: 8px; 
+            font-weight: bold; font-size: 1.1em; transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        .buy-button:hover { background-color: #009688; }
+
+        .back-link { display: block; margin-top: 20px; text-align: right; color: #1a73e8; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="{% url 'home' %}" class="back-link">⬅️ Bosh sahifaga qaytish</a>
+
+        <div class="product-detail-card">
+            
+            <div class="image-section">
+                {% if mahsulot.rasm %}
+                    <img src="{{ mahsulot.rasm.url }}" alt="{{ mahsulot.model }}">
+                {% else %}
+                    <div style="width: 100%; height: 400px; background: #f5f5f5; line-height: 400px; color: #999; border-radius: 10px;">Rasm mavjud emas</div>
+                {% endif %}
+            </div>
+
+            <div class="info-section">
+                <h1>{{ mahsulot.model }}</h1>
+
+                <span class="price-tag">{{ mahsulot.narx|floatformat:0 }} So'm</span>
+                
+                <h2>Asosiy xususiyatlar</h2>
+                <ul class="specs-list">
+                    <li>Kategoriya: <strong>{{ mahsulot.kategoriya.nomi }}</strong></li>
+                    <li>Ishlab chiqaruvchi: <strong>{{ mahsulot.ishlab_chiqaruvchi }}</strong></li>
+                    <li>Holati: <strong>{% if mahsulot.mavjud %} Bor ✅{% else %}Mavjud emas ❌{% endif %}</strong></li>
+                    
+                    {# Agar modelingizda 'malumot' maydoni bo'lsa uni ham qo'shish #}
+                    {% if mahsulot.malumot %}
+                         <li>Qo'shimcha ma'lumot: <strong>{{ mahsulot.malumot }}</strong></li>
+                    {% endif %}
+                </ul>
+
+                {% if mahsulot.mavjud %}
+                    <a href="#" class="buy-button">Sotib olish</a>
+                {% else %}
+                    <button class="buy-button" disabled style="opacity: 0.6; cursor: not-allowed; background-color: #999;">Mavjud emas</button>
+                {% endif %}
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>

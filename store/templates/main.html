@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maishiy Texnikalar — Bosh Sahifa</title>
+    <style>
+        /* Asosiy va Global Stil */
+        body { font-family: 'Arial', sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 20px 0; }
+        h1 { color: #1a73e8; text-align: center; padding: 20px 0; margin-bottom: 20px; border-bottom: 3px solid #e0e0e0; }
+
+        /* Filter uslubi */
+        .filter-container { text-align: center; margin-bottom: 30px; background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
+        .filter-container a {
+            text-decoration: none; color: #4a4a4a; font-weight: 600; padding: 10px 20px; margin: 5px; display: inline-block;
+            border-radius: 8px; border: 1px solid #dcdcdc; transition: all 0.3s;
+        }
+        .filter-container a:hover { background-color: #1a73e8; color: white; border-color: #1a73e8; transform: translateY(-2px); }
+
+        /* Mahsulot Grid/Karta uslubi */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .product-card {
+            background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s; text-align: center; padding: 20px; height: 100%;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); }
+        .product-card img { width: 100%; max-height: 180px; object-fit: contain; margin-bottom: 15px; }
+        .product-info { flex-grow: 1; }
+        .product-info h3 { font-size: 1.1em; color: #333; margin: 10px 0 5px 0; }
+        .price { font-size: 1.4em; color: #e91e63; font-weight: bold; margin: 15px 0; }
+        
+        .detail-button {
+            display: block; background-color: #00bcd4; color: white; padding: 10px 15px; text-decoration: none;
+            border-radius: 6px; margin-top: 15px; font-weight: bold; transition: background-color 0.3s;
+        }
+        .detail-button:hover { background-color: #009688; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Maishiy Texnikalar Do'koni ⚡</h1>
+
+        <div class="filter-container">
+            <h3>Kategoriyalar:</h3>
+            <a href="{% url 'home' %}">Hammasi</a>
+            {% for kat in kategoriyalar %}
+                <a href="{% url 'filter' kat.id %}">{{ kat.nomi }}</a>
+            {% endfor %}
+        </div>
+
+        <div class="product-grid">
+            {% for mahsulot in mahsulotlar %}
+            <div class="product-card">
+                <div class="product-info">
+                    {% if mahsulot.rasm %}
+                        <img src="{{ mahsulot.rasm.url }}" alt="{{ mahsulot.model }}">
+                    {% else %}
+                        <div style="height: 180px; background: #f5f5f5; line-height: 180px; color: #999;">Rasm yo'q</div>
+                    {% endif %}
+                    
+                    <h3>{{ mahsulot.model }}</h3>
+                    <p>{{ mahsulot.kategoriya.nomi }} / {{ mahsulot.ishlab_chiqaruvchi }}</p>
+                </div>
+
+                <div class="product-actions">
+                    <div class="price">{{ mahsulot.narx|floatformat:0 }} So'm</div>
+                    {% if mahsulot.mavjud %}
+                        <a href="{% url 'detail' mahsulot.id %}" class="detail-button">Batafsil ma'lumot</a>
+                    {% else %}
+                        <button class="detail-button" disabled style="opacity: 0.6; cursor: not-allowed; background-color: #999;">Mavjud emas</button>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+                <p style="grid-column: 1 / -1; text-align: center; color: #777;">Bu kategoriyada hozircha mahsulotlar yo'q.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
